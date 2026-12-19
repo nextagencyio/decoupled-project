@@ -2406,7 +2406,7 @@
                 }
             ],
             "description": "Provides the field_group module.",
-            "homepage": "https://www.drupal.org/project/field_group",
+            "homepage": "https://classic.drupal.org/project/field_group",
             "keywords": [
                 "Content editing experience",
                 "Minimally maintained"
@@ -2950,17 +2950,17 @@
         },
         {
             "name": "drupal/leaflet",
-            "version": "10.4.14",
+            "version": "10.4.15",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/leaflet.git",
-                "reference": "10.4.14"
+                "reference": "10.4.15"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/leaflet-10.4.14.zip",
-                "reference": "10.4.14",
-                "shasum": "e30565b686c4a76cc9b0d701491fab2a649b131c"
+                "url": "https://ftp.drupal.org/files/projects/leaflet-10.4.15.zip",
+                "reference": "10.4.15",
+                "shasum": "1700b1e0fc85710877302a8bbddd8f9d41302136"
             },
             "require": {
                 "drupal/core": "^10.3 || ^11 || ^12",
@@ -2969,8 +2969,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "10.4.14",
-                    "datestamp": "1796886594",
+                    "version": "10.4.15",
+                    "datestamp": "1797607066",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -3023,7 +3023,7 @@
                 "source": "https://git.drupalcode.org/project/leaflet",
                 "issues": "https://www.drupal.org/project/issues/leaflet"
             },
-            "published-time": "2026-12-10T07:09:34+00:00"
+            "published-time": "2026-12-18T15:17:26+00:00"
         },
         {
             "name": "drupal/paragraphs",
@@ -3250,7 +3250,7 @@
                 }
             ],
             "description": "The Simple OAuth module for Drupal",
-            "homepage": "https://www.drupal.org/project/simple_oauth",
+            "homepage": "https://classic.drupal.org/project/simple_oauth",
             "keywords": [
                 "Access control",
                 "Actively maintained"
