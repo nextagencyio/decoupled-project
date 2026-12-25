@@ -1,5 +1,5 @@
 {
-    "_hash": "1241c876a681a48e47449a261d3315d17de045e8a47de6fdf0c735b8b4466a9e",
+    "_hash": "e7ad972716eff6d18fb5869a7ef380a3ca44a31537b7aedaaf2327c24ef2efc0",
     "patches": {
         "webonyx/graphql-php": [
             {
@@ -7,6 +7,16 @@
                 "description": "CVE-2026-40476 (GHSA-68jq-c3rv-pcrr) — backport of DoS fix from v15.31.5 to v14.x; upstream commit b5e7c995b6",
                 "url": "patches/webonyx-graphql-php-dos-fix-GHSA-68jq-c3rv-pcrr.patch",
                 "sha256": "e251ec1716ce527969625cb6de4950daed4c0b328ba68d1d044f1a1dd842823e",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
+            {
+                "package": "webonyx/graphql-php",
+                "description": "Stop validating after 100 errors (graphql-js behavior); v14.x never got the v15 fixes for error flooding",
+                "url": "patches/webonyx-graphql-php-max-validation-errors.patch",
+                "sha256": "0054db889214cfae47740e2c8fd3a95eed7fca48282f8f5c4d4ece6c61d445ae",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"

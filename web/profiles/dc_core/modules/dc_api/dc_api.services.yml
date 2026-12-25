@@ -4,3 +4,11 @@ services:
     arguments: ['@entity_type.manager']
     tags:
       - { name: event_subscriber }
+  logger.channel.dc_api:
+    parent: logger.channel_base
+    arguments: ['dc_api']
+  dc_api.graphql_limit_subscriber:
+    class: Drupal\dc_api\EventSubscriber\GraphQlLimitSubscriber
+    arguments: ['@logger.channel.dc_api']
+    tags:
+      - { name: event_subscriber }
