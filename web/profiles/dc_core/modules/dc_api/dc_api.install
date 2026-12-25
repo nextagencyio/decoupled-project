@@ -73,3 +73,12 @@ function dc_api_update_10001() {
   }
   return (string) t('Default OAuth scope set on: @consumers', ['@consumers' => $updated ? implode(', ', $updated) : 'no consumers']);
 }
+
+/**
+ * Turn on the GraphQL request limits.
+ */
+function dc_api_update_10002() {
+  // Nothing to change in the database. Pending updates make drush rebuild the
+  // service container, which is what registers the new event subscriber on
+  // sites that already have this module.
+}

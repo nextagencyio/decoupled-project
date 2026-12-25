@@ -1,0 +1,71 @@
+Stop validating a document after 100 errors, as graphql-js does.
+
+The v14.x validator collects every error, and each costs time and memory,
+so a small query with thousands of mistakes ties up a server for many
+seconds. Covers the error-flooding advisories fixed only in v15.x. Drop
+this once webonyx/graphql-php is on v15 (blocked on
+drupal/graphql_compose 3.x stable).
+
+--- a/src/Validator/DocumentValidator.php	2026-12-25 15:41:23.218735715 -0600
++++ b/src/Validator/DocumentValidator.php	2026-12-25 15:41:23.241018317 -0600
+@@ -221,7 +221,11 @@
+         foreach ($rules as $rule) {
+             $visitors[] = $rule->getVisitor($context);
+         }
+-        Visitor::visit($documentNode, Visitor::visitWithTypeInfo($typeInfo, Visitor::visitInParallel($visitors)));
++        try {
++            Visitor::visit($documentNode, Visitor::visitWithTypeInfo($typeInfo, Visitor::visitInParallel($visitors)));
++        } catch (ValidationAborted $aborted) {
++            // The errors found so far are enough to refuse the document.
++        }
+ 
+         return $context->getErrors();
+     }
+--- a/src/Validator/ValidationAborted.php	1969-12-31 18:00:00.000000000 -0600
++++ b/src/Validator/ValidationAborted.php	2026-12-25 15:41:23.240916054 -0600
+@@ -0,0 +1,14 @@
++<?php
++
++declare(strict_types=1);
++
++namespace GraphQL\Validator;
++
++use RuntimeException;
++
++/**
++ * Thrown to stop validating a document that has too many errors.
++ */
++final class ValidationAborted extends RuntimeException
++{
++}
+--- a/src/Validator/ValidationContext.php	2026-12-25 15:41:23.219401033 -0600
++++ b/src/Validator/ValidationContext.php	2026-12-25 15:41:23.240810346 -0600
+@@ -4,6 +4,7 @@
+ 
+ namespace GraphQL\Validator;
+ 
++use GraphQL\Error\Error;
+ use GraphQL\Error\InvariantViolation;
+ use GraphQL\Language\AST\DocumentNode;
+ use GraphQL\Language\AST\FieldNode;
+@@ -41,6 +42,20 @@
+  */
+ class ValidationContext extends ASTValidationContext
+ {
++    /**
++     * Validation stops after this many errors (as graphql-js does), so a query
++     * with thousands of mistakes can't tie up the server.
++     */
++    private const MAX_ERRORS = 100;
++
++    public function reportError(Error $error)
++    {
++        parent::reportError($error);
++        if (count($this->getErrors()) >= self::MAX_ERRORS) {
++            throw new ValidationAborted();
++        }
++    }
++
+     /** @var TypeInfo */
+     private $typeInfo;
+ 

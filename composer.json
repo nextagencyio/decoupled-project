@@ -120,7 +120,8 @@
         },
         "patches": {
             "webonyx/graphql-php": {
-                "CVE-2026-40476 (GHSA-68jq-c3rv-pcrr) — backport of DoS fix from v15.31.5 to v14.x; upstream commit b5e7c995b6": "patches/webonyx-graphql-php-dos-fix-GHSA-68jq-c3rv-pcrr.patch"
+                "CVE-2026-40476 (GHSA-68jq-c3rv-pcrr) — backport of DoS fix from v15.31.5 to v14.x; upstream commit b5e7c995b6": "patches/webonyx-graphql-php-dos-fix-GHSA-68jq-c3rv-pcrr.patch",
+                "Stop validating after 100 errors (graphql-js behavior); v14.x never got the v15 fixes for error flooding": "patches/webonyx-graphql-php-max-validation-errors.patch"
             },
             "drupal/custom_elements": {
                 "custom_elements 3.5.0 dropped the RenderConverter class alias that canvas_headless (drupal/canvas 1.12) autowires against; without it the container fails to compile (drush site:install dies in DefinitionErrorExceptionPass). Drop once drupal/canvas ships a release built against custom_elements 3.5.": "patches/custom_elements-3.5-render-converter-autowire-alias.patch"
